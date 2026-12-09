@@ -1,10 +1,10 @@
-<!-- atualizado: 09/12/2026 - 19:00:37 -->
+<!-- atualizado: 09/12/2026 - 19:07:27 -->
 
 <h1 align="center">📊 DATASUS - SIASUS</h1>
 
 <p align="center">
-  <a href="https://github.com/MiguelReisB/SIASUS-DATASUS/actions/workflows/sync-datasus.yml"><img alt="GitHub Actions" src="https://img.shields.io/github/actions/workflow/status/MiguelReisB/SIASUS-DATASUS/sync-datasus.yml?label=GitHub%20Actions&amp;logo=githubactions&amp;logoColor=white"></a>
-  <img alt="Última atualização" src="https://img.shields.io/static/v1?label=%C3%9Altima%20atualiza%C3%A7%C3%A3o&amp;message=09%2F12%2F2026%20-%2019%3A00%3A37&amp;color=blue">
+  <a href="https://github.com/MiguelReisB/SIASUS-DATASUS/actions/workflows/sync-datasus.yml"><img alt="GitHub Actions" src="https://img.shields.io/github/actions/workflow/status/MiguelReisB/SIASUS-DATASUS/sync-datasus.yml?label=GitHub%20Actions&amp;logo=githubactions&amp;style=for-the-badge&amp;logoColor=white"></a>
+  <img alt="Última atualização" src="https://img.shields.io/static/v1?label=%C3%9Altima%20atualiza%C3%A7%C3%A3o&amp;message=09%2F12%2F2026%20-%2019%3A07%3A27&amp;style=for-the-badge&amp;color=blue">
 </p>
 
 Espelho **não oficial** dos arquivos do **Sistema de Informações Ambulatoriais do SUS (SIA)**, atualizado automaticamente todos os dias.
@@ -111,4 +111,4 @@ Os arquivos são públicos e mantidos pelo Ministério da Saúde. Este repositó
 
 ---
 
-Última atualização dos arquivos: **09/12/2026 - 19:00:37** (Brasília)
+Última atualização dos arquivos: **09/12/2026 - 19:07:27** (Brasília)
