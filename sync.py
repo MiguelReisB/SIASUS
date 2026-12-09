@@ -60,6 +60,8 @@ CREDITOS = [
 ]
 
 GRUPOS = {
+    "sia": {"titulo": "🖥️ SIA - Sistema de Informações Ambulatoriais",
+            "nota": "Primeira instalação: rode o `INSTSIA` e depois o `SIA` mais recente."},
     "bpa": {"titulo": "📦 BPA - Boletim de Produção Ambulatorial"},
     "bdsia": {"titulo": "🗃️ BDSIA - Tabelas Nacionais",
               "nota": "Nome do arquivo: `BDSIA` + AAAAMM + revisão (a, b, c...)."},
@@ -71,6 +73,9 @@ GRUPOS = {
 }
 
 REGRAS = [
+    Regra("sia", "SIA", r"^INSTSIA(\d{4})\.exe$"),
+    Regra("sia", "SIA", r"^SIA(\d{4})\.exe$", manter=2),
+    Doc("sia", "SIA", r"^(?:INSTALA\.txt|versaominima\.txt|procedimentosAjustesHabilitacoes\d{6}\.xls)$"),
     Regra("bpa", "BPA", r"^BPAMAG(\d+)\.exe$", manter=6),
     Doc("bpa", "BPA", r"^BPA_LEIAME\.txt$"),
     Regra("bdsia", "SIA", r"^BDSIA(\d{6})[a-z]\.exe$", manter=6),
