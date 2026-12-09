@@ -1,130 +1,114 @@
-# 📊 DATASUS - SIASUS (SIA/BPA)
+<!-- atualizado: 09/12/2026 - 19:00:37 -->
 
-[![Sync Status](https://github.com/RenatoKR/SIASUS/actions/workflows/sync-datasus.yml/badge.svg)](https://github.com/RenatoKR/SIASUS/actions/workflows/sync-datasus.yml)
-[![Última Atualização](https://img.shields.io/badge/última%20atualização-2026--12--07-blue)](https://github.com/RenatoKR/SIASUS/commits/main)
+<h1 align="center">📊 DATASUS - SIASUS</h1>
 
-Repositório automatizado com mirror dos arquivos do **Sistema de Informações Ambulatoriais do SUS (SIA)** do DATASUS, incluindo:
-- **BPA** - Boletim de Produção Ambulatorial
-- **BDSIA** - Base de Dados SIA (Tabelas Nacionais)
+<p align="center">
+  <a href="https://github.com/MiguelReisB/SIASUS-DATASUS/actions/workflows/sync-datasus.yml"><img alt="GitHub Actions" src="https://img.shields.io/github/actions/workflow/status/MiguelReisB/SIASUS-DATASUS/sync-datasus.yml?label=GitHub%20Actions&amp;logo=githubactions&amp;logoColor=white"></a>
+  <img alt="Última atualização" src="https://img.shields.io/static/v1?label=%C3%9Altima%20atualiza%C3%A7%C3%A3o&amp;message=09%2F12%2F2026%20-%2019%3A00%3A37&amp;color=blue">
+</p>
 
-## 📦 Arquivos BPA (Últimos 6 Disponíveis)
+Espelho **não oficial** dos arquivos do **Sistema de Informações Ambulatoriais do SUS (SIA)**, atualizado automaticamente todos os dias.
 
-> **Total:** 2 arquivos | **Tamanho:** 15M
+Evolução do [RenatoKR/SIASUS](https://github.com/RenatoKR/SIASUS), de onde vêm a ideia e a base do projeto, com duas diferenças:
 
-| Arquivo | Tamanho | Download |
-|---------|---------|----------|
-| `BPAMAG0501.exe` | 7.5M | [⬇️ Download](https://github.com/RenatoKR/SIASUS/raw/main/bpa/BPAMAG0501.exe) |
-| `BPAMAG0500.exe` | 7.5M | [⬇️ Download](https://github.com/RenatoKR/SIASUS/raw/main/bpa/BPAMAG0500.exe) |
+- **Mais completo:** além do BPA e do BDSIA, traz também **FPO**, **APAC** e **RAAS**.
+- **Mais leve:** os arquivos ficam nas [Releases](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/tag/arquivos), fora do histórico do Git, então clonar o repositório é rápido.
 
-## 🗃️ Arquivos BDSIA (Últimos 6 Meses)
+Fonte oficial: `ftp://ftp.datasus.gov.br/siasus/`
 
-> **Total:** 6 arquivos | **Tamanho:** 57M
+## Como baixar
 
-| Arquivo | Competência | Tamanho | Download |
-|---------|-------------|---------|----------|
-| `BDSIA202611a.exe` | Novembro/2026 (rev. a) | 9.8M | [⬇️ Download](https://github.com/RenatoKR/SIASUS/raw/main/bdsia/BDSIA202611a.exe) |
-| `BDSIA202610b.exe` | Outubro/2026 (rev. b) | 9.6M | [⬇️ Download](https://github.com/RenatoKR/SIASUS/raw/main/bdsia/BDSIA202610b.exe) |
-| `BDSIA202609c.exe` | Setembro/2026 (rev. c) | 9.7M | [⬇️ Download](https://github.com/RenatoKR/SIASUS/raw/main/bdsia/BDSIA202609c.exe) |
-| `BDSIA202608c.exe` | Agosto/2026 (rev. c) | 9.4M | [⬇️ Download](https://github.com/RenatoKR/SIASUS/raw/main/bdsia/BDSIA202608c.exe) |
-| `BDSIA202607c.exe` | Julho/2026 (rev. c) | 9.4M | [⬇️ Download](https://github.com/RenatoKR/SIASUS/raw/main/bdsia/BDSIA202607c.exe) |
-| `BDSIA202606c.exe` | Junho/2026 (rev. c) | 9.1M | [⬇️ Download](https://github.com/RenatoKR/SIASUS/raw/main/bdsia/BDSIA202606c.exe) |
+**Um arquivo:** clique no nome nas tabelas abaixo ou abra o [Release](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/tag/arquivos).
 
-## 📖 Sobre os Arquivos
+> Os itens *Source code* do Release **não** contêm os arquivos do DATASUS. Pode desconsiderar.
 
-### BPA - Boletim de Produção Ambulatorial
-- Programa para processamento da produção ambulatorial
-- Registra procedimentos realizados em estabelecimentos de saúde
-- Formato: arquivo executável auto-extraível (.exe)
-- Gera base de dados DBase após instalação
+**Tudo de uma vez, no Windows (PowerShell):**
 
-### BDSIA - Base de Dados SIA
-- Contém as **tabelas nacionais** do Sistema de Informações Ambulatoriais
-- Inclui: procedimentos, CBO, CID-10, ocupações, financiamento
-- Atualizada mensalmente com novas portarias e alterações
-- Essencial para validação e processamento do BPA
+```powershell
+mkdir DATASUS; cd DATASUS
+$ProgressPreference = 'SilentlyContinue'
+$r = irm https://api.github.com/repos/MiguelReisB/SIASUS-DATASUS/releases/tags/arquivos
+irm "$($r.assets_url)?per_page=100" | ForEach-Object { iwr $_.browser_download_url -OutFile $_.name -UseBasicParsing }
+```
 
-## 🔄 Atualização Automática
+**Linux ou Mac:**
 
-Este repositório é atualizado **diariamente às 6h (horário de Brasília)** via GitHub Actions.
-
-**Fontes oficiais:**
-- BPA: [ftp://ftp.datasus.gov.br/siasus/BPA](ftp://ftp.datasus.gov.br/siasus/BPA)
-- BDSIA: [ftp://ftp.datasus.gov.br/siasus/SIA](ftp://ftp.datasus.gov.br/siasus/SIA)
-
-## 💻 Como Usar
-
-### Download via wget/curl
 ```bash
-# Última versão do BPA
-wget https://github.com/RenatoKR/SIASUS/raw/main/bpa/BPAMAG2601.exe
-
-# Última versão do BDSIA
-wget https://github.com/RenatoKR/SIASUS/raw/main/bdsia/BDSIA202601a.exe
+mkdir DATASUS && cd DATASUS
+url=$(curl -s https://api.github.com/repos/MiguelReisB/SIASUS-DATASUS/releases/tags/arquivos | grep -o '"assets_url": *"[^"]*"' | cut -d'"' -f4)
+curl -s "$url?per_page=100" | grep -o '"browser_download_url": *"[^"]*"' | cut -d'"' -f4 | xargs -n1 curl -LO
 ```
 
-### Clone do repositório
+**Com o [GitHub CLI](https://cli.github.com) (após `gh auth login`):**
+
 ```bash
-git clone https://github.com/RenatoKR/SIASUS.git
-cd SIASUS
+gh release download arquivos --repo MiguelReisB/SIASUS-DATASUS --dir DATASUS
 ```
 
-### GitHub API (programático)
-```bash
-# Listar todos os arquivos BPA
-curl -s https://api.github.com/repos/RenatoKR/SIASUS/contents/bpa | jq -r '.[].download_url'
+## 📦 BPA - Boletim de Produção Ambulatorial
 
-# Listar todos os arquivos BDSIA
-curl -s https://api.github.com/repos/RenatoKR/SIASUS/contents/bdsia | jq -r '.[].download_url'
-```
+| Arquivo | Tamanho | Data no DATASUS |
+|---|---|---|
+| [BPAMAG0501.exe](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/BPAMAG0501.exe) | 7.4 MB | 25/11/2026 |
+| [BPA_LEIAME.txt](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/BPA_LEIAME.txt) | 67 KB | 25/11/2026 |
 
-### Instalação no Windows
-```cmd
-# Execute os arquivos .exe para instalar
-BPAMAG2601.exe
-BDSIA202601a.exe
-```
+## 🗃️ BDSIA - Tabelas Nacionais
 
-## 📊 Estrutura dos Arquivos
+Nome do arquivo: `BDSIA` + AAAAMM + revisão (a, b, c...).
 
-```
-SIASUS/
-├── bpa/                        # BPA Magnético (6 mais recentes)
-│   ├── BPAMAG*.exe
-│   └── BPA_LEIAME.txt
-└── bdsia/                      # Base de Dados SIA (6 mais recentes)
-    ├── BDSIA*.exe
-    ├── BDNOTAS.TXT
-    └── LERNOTAS.TXT
-```
+| Arquivo | Tamanho | Data no DATASUS |
+|---|---|---|
+| [BDSIA202611a.exe](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/BDSIA202611a.exe) | 9.7 MB | 12/11/2026 |
+| [BDSIA202610b.exe](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/BDSIA202610b.exe) | 9.9 MB | 12/11/2026 |
+| [BDSIA202609c.exe](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/BDSIA202609c.exe) | 9.7 MB | 06/11/2026 |
+| [BDSIA202608c.exe](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/BDSIA202608c.exe) | 9.3 MB | 06/11/2026 |
+| [BDSIA202607c.exe](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/BDSIA202607c.exe) | 9.4 MB | 06/11/2026 |
+| [BDSIA202606c.exe](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/BDSIA202606c.exe) | 9.1 MB | 06/11/2026 |
+| [bdsia_LERNOTAS.TXT](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/bdsia_LERNOTAS.TXT) | 178 KB | 25/11/2026 |
+| [BDNOTAS.TXT](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/BDNOTAS.TXT) | 61 KB | 11/11/2026 |
 
-## 📝 Formato dos Arquivos
+## 💰 FPO - Programação Físico-Orçamentária
 
-### Nomenclatura BPA
-- **BPAMAG**AAMM**.exe** (ex: BPAMAG2601.exe)
-  - AA = Ano (26 = 2026)
-  - MM = Mês (01 = Janeiro)
+Primeira instalação: rode o `Instalador` e depois o `Atualiza` mais recente.
 
-### Nomenclatura BDSIA
-- **BDSIA**AAAAMM**x.exe** (ex: BDSIA202601a.exe)
-  - AAAA = Ano completo (2026)
-  - MM = Mês (01 = Janeiro)
-  - x = Revisão (a, b, c, d...)
+| Arquivo | Tamanho | Data no DATASUS |
+|---|---|---|
+| [FPOMAG_Instalador_0100.exe](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/FPOMAG_Instalador_0100.exe) | 6.1 MB | 10/06/2008 |
+| [FPOMAG_Atualiza_0308.exe](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/FPOMAG_Atualiza_0308.exe) | 3.5 MB | 21/11/2026 |
+| [FPO_Leiame.txt](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/FPO_Leiame.txt) | 72 KB | 21/11/2026 |
 
-## 🔗 Repositórios Relacionados
+## 📋 APAC - Autorização de Procedimentos de Alta Complexidade
 
-- [SIGTAP](https://github.com/RenatoKR/SIGTAP) - Tabela Unificada de Procedimentos
+| Arquivo | Tamanho | Data no DATASUS |
+|---|---|---|
+| [APACMAG_0404.exe](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/APACMAG_0404.exe) | 2.0 MB | 23/11/2026 |
+| [layout_Exportacao_APAC.pdf](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/layout_Exportacao_APAC.pdf) | 416 KB | 09/07/2026 |
+| [apac_LERNOTAS.TXT](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/apac_LERNOTAS.TXT) | 97 KB | 23/11/2026 |
 
-## ⚖️ Licença e Dados Públicos
+## 🏥 RAAS - Registro das Ações Ambulatoriais de Saúde
 
-Os dados são de **domínio público** e mantidos pelo Ministério da Saúde do Brasil.
-Este repositório apenas facilita o acesso aos arquivos oficiais.
+Primeira instalação: rode o `SETUP` e depois o `ATUALIZA` mais recente.
+
+| Arquivo | Tamanho | Data no DATASUS |
+|---|---|---|
+| [RAAS3_SETUP_0300.exe](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/RAAS3_SETUP_0300.exe) | 31.5 MB | 05/11/2026 |
+| [RAAS3_ATUALIZA_0303.exe](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/RAAS3_ATUALIZA_0303.exe) | 4.4 MB | 11/11/2026 |
+| [raas_lerNotas.txt](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/raas_lerNotas.txt) | 21 KB | 08/05/2026 |
+| [raas_leiame.txt](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/raas_leiame.txt) | 6 KB | 11/11/2026 |
+| [Layout_Exportacao_RAAS.pdf](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/Layout_Exportacao_RAAS.pdf) | 67 KB | 05/11/2026 |
+
+> Arquivos com o nome do sistema na frente (ex.: `APAC_LERNOTAS.TXT`) foram renomeados porque o DATASUS usa o mesmo nome em mais de um sistema.
+
+## Créditos
+
+- Ideia e base do projeto: [RenatoKR/SIASUS](https://github.com/RenatoKR/SIASUS).
+- Tabela Unificada de Procedimentos: [RenatoKR/SIGTAP](https://github.com/RenatoKR/SIGTAP), outro espelho não oficial.
+- Arquivos: Ministério da Saúde / DATASUS.
+
+## Dados públicos
+
+Os arquivos são públicos e mantidos pelo Ministério da Saúde. Este repositório apenas facilita o acesso para download.
 
 ---
 
-<div align="center">
-
-**🤖 Atualizado automaticamente** | Última execução: 2026-12-07 19:26:40 BRT
-
-📦 Tamanho total: 413M
-
-</div>
+Última atualização dos arquivos: **09/12/2026 - 19:00:37** (Brasília)
