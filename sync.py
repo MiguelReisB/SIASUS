@@ -85,8 +85,6 @@ REGRAS = [
     Doc("raas", "RAAS", r"^(?:raas_leiame\.txt|lerNotas\.txt|Layout_Exportacao_RAAS\.pdf)$"),
 ]
 
-
-# ======================= DAQUI PARA BAIXO O CÓDIGO É IGUAL NOS DOIS REPOSITÓRIOS =======================
 RAIZ = Path(__file__).resolve().parent
 PASTA_LOCAL = RAIZ / "_downloads"
 ESPERA = 5  # segundos (vezes o nº da tentativa) entre tentativas
@@ -283,9 +281,11 @@ def render(plano, atuais, quando):
     esc = html.escape
     status = (f"https://img.shields.io/github/actions/workflow/status/{repo}/{WORKFLOW}?"
               + urlencode({"label": "GitHub Actions", "logo": "githubactions",
+                           "style": "for-the-badge",
                            "logoColor": "white"}, quote_via=quote))
     data = ("https://img.shields.io/static/v1?"
             + urlencode({"label": "Última atualização", "message": quando,
+                         "style": "for-the-badge",
                          "color": "blue"}, quote_via=quote))
     fmt = {"base": base, "repo": repo, "tag": TAG}
 
