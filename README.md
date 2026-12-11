@@ -1,10 +1,10 @@
-<!-- atualizado: 09/12/2026 - 19:27:12 -->
+<!-- atualizado: 11/12/2026 - 00:11:31 -->
 
 <h1 align="center">📊 DATASUS - SIASUS</h1>
 
 <p align="center">
   <a href="https://github.com/MiguelReisB/SIASUS-DATASUS/actions/workflows/sync-datasus.yml"><img alt="GitHub Actions" src="https://img.shields.io/github/actions/workflow/status/MiguelReisB/SIASUS-DATASUS/sync-datasus.yml?label=GitHub%20Actions&amp;logo=githubactions&amp;style=for-the-badge&amp;logoColor=white"></a>
-  <img alt="Última atualização" src="https://img.shields.io/static/v1?label=%C3%9Altima%20atualiza%C3%A7%C3%A3o&amp;message=09%2F12%2F2026%20-%2019%3A27%3A12&amp;style=for-the-badge&amp;color=blue">
+  <img alt="Última atualização" src="https://img.shields.io/static/v1?label=%C3%9Altima%20atualiza%C3%A7%C3%A3o&amp;message=11%2F12%2F2026%20-%2000%3A11%3A31&amp;style=for-the-badge&amp;color=blue">
 </p>
 
 Espelho **não oficial** dos arquivos do **Sistema de Informações Ambulatoriais do SUS (SIA)**, atualizado automaticamente todos os dias.
@@ -79,24 +79,6 @@ Nome do arquivo: `BDSIA` + AAAAMM + revisão (a, b, c...).
 | [bdsia_LERNOTAS.TXT](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/bdsia_LERNOTAS.TXT) | 178 KB | 25/11/2026 |
 | [BDNOTAS.TXT](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/BDNOTAS.TXT) | 61 KB | 11/11/2026 |
 
-## 💰 FPO - Programação Físico-Orçamentária
-
-Primeira instalação: rode o `Instalador` e depois o `Atualiza` mais recente.
-
-| Arquivo | Tamanho | Data no DATASUS |
-|---|---|---|
-| [FPOMAG_Instalador_0100.exe](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/FPOMAG_Instalador_0100.exe) | 6.1 MB | 10/06/2008 |
-| [FPOMAG_Atualiza_0308.exe](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/FPOMAG_Atualiza_0308.exe) | 3.5 MB | 21/11/2026 |
-| [FPO_Leiame.txt](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/FPO_Leiame.txt) | 72 KB | 21/11/2026 |
-
-## 📋 APAC - Autorização de Procedimentos de Alta Complexidade
-
-| Arquivo | Tamanho | Data no DATASUS |
-|---|---|---|
-| [APACMAG_0404.exe](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/APACMAG_0404.exe) | 2.0 MB | 23/11/2026 |
-| [layout_Exportacao_APAC.pdf](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/layout_Exportacao_APAC.pdf) | 416 KB | 09/07/2026 |
-| [apac_LERNOTAS.TXT](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/apac_LERNOTAS.TXT) | 97 KB | 23/11/2026 |
-
 ## 🏥 RAAS - Registro das Ações Ambulatoriais de Saúde
 
 Primeira instalação: rode o `SETUP` e depois o `ATUALIZA` mais recente.
@@ -108,6 +90,17 @@ Primeira instalação: rode o `SETUP` e depois o `ATUALIZA` mais recente.
 | [raas_lerNotas.txt](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/raas_lerNotas.txt) | 21 KB | 08/05/2026 |
 | [raas_leiame.txt](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/raas_leiame.txt) | 6 KB | 11/11/2026 |
 | [Layout_Exportacao_RAAS.pdf](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/Layout_Exportacao_RAAS.pdf) | 67 KB | 05/11/2026 |
+
+## Outros arquivos no Release
+
+| Arquivo | Tamanho | Data no DATASUS |
+|---|---|---|
+| [layout_Exportacao_APAC.pdf](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/layout_Exportacao_APAC.pdf) | 416 KB |  |
+| [FPOMAG_Instalador_0100.exe](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/FPOMAG_Instalador_0100.exe) | 6.1 MB |  |
+| [FPOMAG_Atualiza_0308.exe](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/FPOMAG_Atualiza_0308.exe) | 3.5 MB |  |
+| [FPO_Leiame.txt](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/FPO_Leiame.txt) | 72 KB |  |
+| [APACMAG_0404.exe](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/APACMAG_0404.exe) | 2.0 MB |  |
+| [apac_LERNOTAS.TXT](https://github.com/MiguelReisB/SIASUS-DATASUS/releases/download/arquivos/apac_LERNOTAS.TXT) | 97 KB |  |
 
 > Arquivos com o nome do sistema na frente (ex.: `APAC_LERNOTAS.TXT`) foram renomeados porque o DATASUS usa o mesmo nome em mais de um sistema.
 
@@ -123,4 +116,4 @@ Os arquivos são públicos e mantidos pelo Ministério da Saúde. Este repositó
 
 ---
 
-Última atualização dos arquivos: **09/12/2026 - 19:27:12** (Brasília)
+Última atualização dos arquivos: **11/12/2026 - 00:11:31** (Brasília)
